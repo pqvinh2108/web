@@ -1,0 +1,417 @@
+{
+	"info": {
+		"name": "WebBanHang API",
+		"description": "Collection cho các API của dự án Web Bán Hàng",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "1. Authentication",
+			"item": [
+				{
+					"name": "Đăng ký (Register)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"username\": \"testuser\",\n    \"password\": \"123456\",\n    \"email\": \"test@gmail.com\",\n    \"fullname\": \"Người dùng Test\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/webbanhang-main/index.php?url=api/auth/register",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"webbanhang-main",
+								"index.php"
+							],
+							"query": [
+								{
+									"key": "url",
+									"value": "api/auth/register"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Đăng nhập (Login)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"username\": \"admin\",\n    \"password\": \"admin\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/webbanhang-main/index.php?url=api/auth/login",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"webbanhang-main",
+								"index.php"
+							],
+							"query": [
+								{
+									"key": "url",
+									"value": "api/auth/login"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Xem Profile (/me)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer <DÁN_TOKEN_VÀO_ĐÂY>"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:8080/webbanhang-main/index.php?url=api/auth/me",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"webbanhang-main",
+								"index.php"
+							],
+							"query": [
+								{
+									"key": "url",
+									"value": "api/auth/me"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Cập nhật Profile",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer <DÁN_TOKEN_VÀO_ĐÂY>"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"fullname\": \"Admin Mới\",\n    \"email\": \"admin.new@gmail.com\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/webbanhang-main/index.php?url=api/auth/profile",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"webbanhang-main",
+								"index.php"
+							],
+							"query": [
+								{
+									"key": "url",
+									"value": "api/auth/profile"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Đổi mật khẩu",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer <DÁN_TOKEN_VÀO_ĐÂY>"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"old_password\": \"admin\",\n    \"new_password\": \"admin123\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/webbanhang-main/index.php?url=api/auth/change-password",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"webbanhang-main",
+								"index.php"
+							],
+							"query": [
+								{
+									"key": "url",
+									"value": "api/auth/change-password"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Quên mật khẩu (Gửi Mail)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"email_cua_ban@gmail.com\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/webbanhang-main/index.php?url=api/auth/forgot-password",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"webbanhang-main",
+								"index.php"
+							],
+							"query": [
+								{
+									"key": "url",
+									"value": "api/auth/forgot-password"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Đặt lại mật khẩu mới",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"token\": \"<COPY_TOKEN_TRONG_EMAIL_DAN_VAO_DAY>\",\n    \"new_password\": \"mat_khau_moi_123\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/webbanhang-main/index.php?url=api/auth/reset-password",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"webbanhang-main",
+								"index.php"
+							],
+							"query": [
+								{
+									"key": "url",
+									"value": "api/auth/reset-password"
+								}
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "2. Categories",
+			"item": [
+				{
+					"name": "Lấy danh sách Danh mục",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/webbanhang-main/index.php?url=api/categories",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"webbanhang-main",
+								"index.php"
+							],
+							"query": [
+								{
+									"key": "url",
+									"value": "api/categories"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Xem chi tiết 1 Danh mục",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/webbanhang-main/index.php?url=api/categories/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"webbanhang-main",
+								"index.php"
+							],
+							"query": [
+								{
+									"key": "url",
+									"value": "api/categories/1"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Thêm Danh mục (Admin)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer <DÁN_TOKEN_VÀO_ĐÂY>"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Đồng hồ thông minh\",\n    \"description\": \"Các loại Smartwatch chính hãng\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/webbanhang-main/index.php?url=api/categories",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"webbanhang-main",
+								"index.php"
+							],
+							"query": [
+								{
+									"key": "url",
+									"value": "api/categories"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Sửa Danh mục (Admin)",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer <DÁN_TOKEN_VÀO_ĐÂY>"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Đồng hồ cao cấp\",\n    \"description\": \"Đồng hồ thông minh Apple, Samsung...\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/webbanhang-main/index.php?url=api/categories/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"webbanhang-main",
+								"index.php"
+							],
+							"query": [
+								{
+									"key": "url",
+									"value": "api/categories/1"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Xóa Danh mục (Admin)",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer <DÁN_TOKEN_VÀO_ĐÂY>"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:8080/webbanhang-main/index.php?url=api/categories/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"webbanhang-main",
+								"index.php"
+							],
+							"query": [
+								{
+									"key": "url",
+									"value": "api/categories/1"
+								}
+							]
+						}
+					}
+				}
+			]
+		}
+	]
+}
